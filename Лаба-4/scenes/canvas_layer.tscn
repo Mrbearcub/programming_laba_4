@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://cgo8cifvja42i"]
+
+[sub_resource type="Gradient" id="Gradient_1bnk6"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0.5137255)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hf7dp"]
+gradient = SubResource("Gradient_1bnk6")
+fill_to = Vector2(1, 1)
+
+[sub_resource type="Gradient" id="Gradient_43c4j"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_43c4j"]
+gradient = SubResource("Gradient_43c4j")
+fill_from = Vector2(0, 1)
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=718376487]
+visible = false
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=987712832]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -2.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_hf7dp")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=191581129]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.48800004
+anchor_right = 0.5
+anchor_bottom = 0.48800004
+offset_left = -214.0
+offset_top = -288.22403
+offset_right = 217.0
+offset_bottom = 303.77597
+texture = SubResource("GradientTexture2D_43c4j")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=177343407]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = -1
+anchor_left = 0.314
+anchor_top = 0.062000003
+anchor_right = 0.68700004
+anchor_bottom = 0.947
+offset_left = 2.2719727
+offset_top = 0.8239975
+offset_right = 1.5759277
+offset_bottom = -9.656006

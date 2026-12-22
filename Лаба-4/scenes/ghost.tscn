@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://dp1n5e5styalr"]
+
+[ext_resource type="Script" uid="uid://chuhi0npl7l1s" path="res://scripts/Components/MoveComponent.cs" id="1_l5lq6"]
+[ext_resource type="Script" uid="uid://cuthggv356yrr" path="res://scripts/GhostEnemy.cs" id="1_veat2"]
+[ext_resource type="Script" uid="uid://crgndofpe77un" path="res://scripts/Components/VisibilityComponent.cs" id="2_bbnym"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a1aj3"]
+no_depth_test = true
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+stencil_flags = 2
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_veat2"]
+material = SubResource("StandardMaterial3D_a1aj3")
+radius = 0.4
+height = 1.7
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5mfnq"]
+radius = 0.4711914
+height = 1.7
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_w1h7m"]
+radius = 6.7
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hf7dp"]
+
+[node name="Ghost" type="CharacterBody3D" unique_id=2138643698]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_veat2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1739940863]
+mesh = SubResource("CapsuleMesh_veat2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1734384193]
+shape = SubResource("CapsuleShape3D_5mfnq")
+disabled = true
+
+[node name="MoveComponent" type="Node" parent="." unique_id=1083133845]
+script = ExtResource("1_l5lq6")
+speed = 1.0
+StopRadius = 0.1
+metadata/_custom_type_script = "uid://chuhi0npl7l1s"
+
+[node name="VisibilityComponent" type="Area3D" parent="." unique_id=662015947 node_paths=PackedStringArray("moveComponent")]
+collision_layer = 0
+script = ExtResource("2_bbnym")
+moveComponent = NodePath("../MoveComponent")
+metadata/_custom_type_script = "uid://crgndofpe77un"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VisibilityComponent" unique_id=1068394694]
+shape = SubResource("CylinderShape3D_w1h7m")
+
+[node name="RayCast3D" type="RayCast3D" parent="VisibilityComponent" unique_id=1323992934]
+
+[node name="ContactArea" type="Area3D" parent="." unique_id=1013952885]
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ContactArea" unique_id=511943785]
+shape = SubResource("CapsuleShape3D_hf7dp")

@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://cwieblvhhgyc3"]
+
+[ext_resource type="PackedScene" uid="uid://xm3tde032do5" path="res://scenes/player.tscn" id="1_1kc1q"]
+[ext_resource type="PackedScene" uid="uid://dcsq5meq6fplu" path="res://resources/apartment_baked/apartment__baked.glb" id="1_ulcgi"]
+[ext_resource type="PackedScene" uid="uid://b58f4c16d4otk" path="res://scenes/Door.tscn" id="3_4msxo"]
+[ext_resource type="PackedScene" uid="uid://3py41yo5r2kj" path="res://scenes/note.tscn" id="4_5fb3c"]
+[ext_resource type="PackedScene" uid="uid://dnm3pqn2sib8j" path="res://scenes/book.tscn" id="5_gjmho"]
+[ext_resource type="PackedScene" uid="uid://j6rjbh68rupx" path="res://scenes/Furniture.tscn" id="6_t7and"]
+[ext_resource type="PackedScene" uid="uid://ce7hfoccwx15g" path="res://scenes/key.tscn" id="7_ruw3y"]
+[ext_resource type="PackedScene" uid="uid://dp1n5e5styalr" path="res://scenes/ghost.tscn" id="8_7182s"]
+[ext_resource type="PackedScene" uid="uid://548qjr6y4s1p" path="res://scenes/diary.tscn" id="8_tpwpp"]
+
+[node name="Node3D" type="Node3D" unique_id=743209400]
+
+[node name="CharacterBody3D" parent="." unique_id=4254125 groups=["Player"] instance=ExtResource("1_1kc1q")]
+MouseSensitivity = 0.006
+
+[node name="Apartment" type="Node3D" parent="." unique_id=231299832]
+
+[node name="Sketchfab_Scene" parent="Apartment" unique_id=1365537174 instance=ExtResource("1_ulcgi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.708, 0, -1.626)
+
+[node name="Sketchfab_Scene2" parent="Apartment" unique_id=991430406 instance=ExtResource("1_ulcgi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 7.196, 0, 8.515)
+
+[node name="Door4" parent="Apartment" unique_id=121240937 instance=ExtResource("3_4msxo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.467635, 0, 3.439405)
+
+[node name="Door" parent="Apartment" unique_id=1190523941 instance=ExtResource("3_4msxo")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.620546, 0, 5.0956354)
+
+[node name="Door2" parent="Apartment" unique_id=1975402600 instance=ExtResource("3_4msxo")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1.0202302, 0, 1, 0, -4.371139e-08, 5.299616, 0, 1.8285012)
+isLocked = true
+
+[node name="Key" parent="Apartment" unique_id=1020999299 instance=ExtResource("7_ruw3y")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.90528035, 1.7194881, -0.06889403)
+
+[node name="Furniture" type="Node3D" parent="Apartment" unique_id=1692728815]
+
+[node name="Furniture1" parent="Apartment/Furniture" unique_id=2114375636 instance=ExtResource("6_t7and")]
+transform = Transform3D(-2.1855694e-08, 0, -0.5, 0, 0.5, 0, 0.5, 0, -2.1855694e-08, 1, 0, 2)
+
+[node name="Furniture3" parent="Apartment/Furniture" unique_id=1069190347 instance=ExtResource("6_t7and")]
+transform = Transform3D(0.1736646, 0, 0.17983495, 0, 0.25, 0, -0.17983495, 0, 0.1736646, 1.2354028, 0.03596461, 6.240334)
+
+[node name="Furniture4" parent="Apartment/Furniture" unique_id=265655755 instance=ExtResource("6_t7and")]
+transform = Transform3D(-0.25, 0, 2.1855694e-08, 0, 0.25, 0, -2.1855694e-08, 0, -0.25, 1.9426241, 0.035964727, 8.907753)
+
+[node name="Furniture5" parent="Apartment/Furniture" unique_id=2101566726 instance=ExtResource("6_t7and")]
+transform = Transform3D(-0.25, 0, 2.1855694e-08, 0, 0.25, 0, -2.1855694e-08, 0, -0.25, 1.194683, 0.035964727, 8.907753)
+
+[node name="Furniture2" parent="Apartment/Furniture" unique_id=1348329842 instance=ExtResource("6_t7and")]
+transform = Transform3D(-2.1855694e-08, 0, -0.5, 0, 0.5, 0, 0.5, 0, -2.1855694e-08, 11.641093, 2.3841858e-07, 2.7148707)
+
+[node name="Furniture6" parent="Apartment/Furniture" unique_id=2007174914 instance=ExtResource("6_t7and")]
+transform = Transform3D(0.3504546, 0, -0.3566252, 0, 0.5, 0, 0.3566252, 0, 0.3504546, 15.332652, -2.3841858e-07, 4.302057)
+
+[node name="Furniture7" parent="Apartment/Furniture" unique_id=1224258952 instance=ExtResource("6_t7and")]
+transform = Transform3D(-0.07821721, 0, -0.4938441, 0, 0.5, 0, 0.4938441, 0, -0.07821721, 15.823249, -2.3841858e-07, 6.039641)
+
+[node name="Notes" type="Node3D" parent="Apartment" unique_id=1505975096]
+
+[node name="Note1" parent="Apartment/Notes" unique_id=323406372 instance=ExtResource("4_5fb3c")]
+transform = Transform3D(-6.5567085e-09, 0, -0.15, 0, 0.15, 0, 0.15, 0, -6.5567085e-09, 8.355874, 1.5399492, 6.7003374)
+
+[node name="Note2" parent="Apartment/Notes" unique_id=1471610220 instance=ExtResource("4_5fb3c")]
+transform = Transform3D(-6.5567085e-09, 0, -0.15, 0, 0.15, 0, 0.15, 0, -6.5567085e-09, 1.5992918, 1.5399492, 0.38648033)
+
+[node name="Note3" parent="Apartment/Notes" unique_id=1239740680 instance=ExtResource("4_5fb3c")]
+transform = Transform3D(-6.5567085e-09, 0, 0.15, 0, 0.15, 0, -0.15, 0, -6.5567085e-09, 1.473786, 1.5399492, 4.7021017)
+
+[node name="Note4" parent="Apartment/Notes" unique_id=2017732461 instance=ExtResource("4_5fb3c")]
+transform = Transform3D(-6.5567085e-09, 0, 0.15, 0, 0.15, 0, -0.15, 0, -6.5567085e-09, 5.8050637, 1.5399492, 5.7544823)
+
+[node name="Note5" parent="Apartment/Notes" unique_id=1080267825 instance=ExtResource("4_5fb3c")]
+transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 10.864245, 1.5399492, 5.015944)
+
+[node name="Note6" parent="Apartment/Notes" unique_id=1304897019 instance=ExtResource("4_5fb3c")]
+transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 2.148448, 1.5399492, 1.9335103)
+
+[node name="Note7" parent="Apartment/Notes" unique_id=196931645 instance=ExtResource("4_5fb3c")]
+transform = Transform3D(-6.5567085e-09, 0, -0.15, 0, 0.15, 0, 0.15, 0, -6.5567085e-09, 5.63985, 1.5399492, 7.948536)
+
+[node name="Note8" parent="Apartment/Notes" unique_id=630956682 instance=ExtResource("4_5fb3c")]
+transform = Transform3D(-6.5567085e-09, 0, -0.15, 0, 0.15, 0, 0.15, 0, -6.5567085e-09, 11.733937, 1.5399492, -2.1934395)
+
+[node name="Books" type="Node3D" parent="Apartment" unique_id=516680338]
+
+[node name="Book1" parent="Apartment/Books" unique_id=1994999020 instance=ExtResource("5_gjmho")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 3.5026596, 0.99145293, -0.16150129)
+Text = "И всё, что помнится,Будет жить.Я донесу это сквозь года.И мне не важно,Когда забросит нас и куда.Ты улетаешь, я остаюсь.Сегодня так — ничего, живём.Потом увидим, как всё изменится,Источник: txtsong.ruПоймём (поймём)И мои корни уходят вниз,Я сброшу листья под холода,И мы уже не сплетёмся пальцами никогда.Мои друзья улетят на юг —Они зимуют в краю весны,А мне останутся от всего — лишь сны, сны, сны.И мои корни уходят вниз…Сезоны кадрами, как в кино,Но оскар вряд-ли дадут, прости.Сюжет простой, очень много «но».Пусти (пусти)Я обещаю идти к мечте,Расти до неба, до облаков,А ты — в ответ. Это путь отважныхИ дураков.И мои корни уходят вниз,Я сброшу листья под холода,И мы уже не сплетёмся пальцами никогда.Мои друзья улетят на юг —Они зимуют в краю весны,А мне останутся от всего — лишь сны, сны, сны.И мои корни уходят вниз…И мои корни уходят вниз,Я сброшу листья под холода,И мы уже не сплетёмся пальцами никогда."
+
+[node name="Book2" parent="Apartment/Books" unique_id=618648385 instance=ExtResource("5_gjmho")]
+transform = Transform3D(-1.3113417e-08, 0, 0.3, 0, 0.3, 0, -0.3, 0, -1.3113417e-08, 16.60315, 0.6983185, 8.495264)
+Text = "И всё, что помнится,Будет жить.Я донесу это сквозь года.И мне не важно,Когда забросит нас и куда.Ты улетаешь, я остаюсь.Сегодня так — ничего, живём.Потом увидим, как всё изменится,Источник: txtsong.ruПоймём (поймём)И мои корни уходят вниз,Я сброшу листья под холода,И мы уже не сплетёмся пальцами никогда.Мои друзья улетят на юг —Они зимуют в краю весны,А мне останутся от всего — лишь сны, сны, сны.И мои корни уходят вниз…Сезоны кадрами, как в кино,Но оскар вряд-ли дадут, прости.Сюжет простой, очень много «но».Пусти (пусти)Я обещаю идти к мечте,Расти до неба, до облаков,А ты — в ответ. Это путь отважныхИ дураков.И мои корни уходят вниз,Я сброшу листья под холода,И мы уже не сплетёмся пальцами никогда.Мои друзья улетят на юг —Они зимуют в краю весны,А мне останутся от всего — лишь сны, сны, сны.И мои корни уходят вниз…И мои корни уходят вниз,Я сброшу листья под холода,И мы уже не сплетёмся пальцами никогда."
+
+[node name="Diary" parent="Apartment/Books" unique_id=2052740830 instance=ExtResource("8_tpwpp")]
+transform = Transform3D(-1.3113417e-08, -0.3, -1.3113417e-08, 0, -1.3113417e-08, 0.3, -0.3, 1.3113417e-08, 5.7320567e-16, 10.725923, 1.6541281, 5.1103964)
+
+[node name="Key2" parent="Apartment" unique_id=2026547780 instance=ExtResource("7_ruw3y")]
+transform = Transform3D(1.525, 0, 0, 0, 1.525, 0, 0, 0, 1.525, 2.6136963, 0.56205845, 1.9285604)
+KeyId = "diary_key"
+
+[node name="Ghost" parent="." unique_id=2138643698 node_paths=PackedStringArray("_patrolPoints") instance=ExtResource("8_7182s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2778506, 0.85000056, 1.7344283)
+_patrolPoints = [NodePath("../PatrolPoints/Marker1"), NodePath("../PatrolPoints/Marker2")]
+_alwaysVisibleDuration = 5.0
+
+[node name="PatrolPoints" type="Node3D" parent="." unique_id=1801386399]
+
+[node name="Marker3" type="Marker3D" parent="PatrolPoints" unique_id=1313550074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.025462, 1.9073486e-06, 0.64898455)
+
+[node name="Marker1" type="Marker3D" parent="PatrolPoints" unique_id=578333242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.033362, 0, 6.7716684)
+
+[node name="Marker2" type="Marker3D" parent="PatrolPoints" unique_id=1293905399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.723644, 0, 5.205738)
+
+[node name="Marker4" type="Marker3D" parent="PatrolPoints" unique_id=1689513079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3351736, 2.861023e-06, 1.5367517)
+
+[node name="Marker5" type="Marker3D" parent="PatrolPoints" unique_id=1004114928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.348447, 3.33786e-06, 1.7022924)
+
+[node name="Marker6" type="Marker3D" parent="PatrolPoints" unique_id=1201479613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.160597, 3.33786e-06, -1.544394)

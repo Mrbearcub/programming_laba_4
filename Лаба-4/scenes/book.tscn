@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dnm3pqn2sib8j"]
+
+[ext_resource type="Script" uid="uid://78oqmse4p5sv" path="res://scripts/Diary.cs" id="1_8uccb"]
+[ext_resource type="PackedScene" uid="uid://cimw81845jwic" path="res://resources/book/medieval_open_book_2.glb" id="1_ble1a"]
+[ext_resource type="PackedScene" uid="uid://cgo8cifvja42i" path="res://scenes/canvas_layer.tscn" id="3_sm5br"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fqxyq"]
+size = Vector3(1.8193359, 0.28240967, 1.46521)
+
+[node name="Diary" type="StaticBody3D" unique_id=387238388 node_paths=PackedStringArray("canvasLayer")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+script = ExtResource("1_8uccb")
+canvasLayer = NodePath("CanvasLayer")
+metadata/_custom_type_script = "uid://78oqmse4p5sv"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2012326215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03857422, -0.011810303, -0.008605957)
+shape = SubResource("BoxShape3D_fqxyq")
+
+[node name="Sketchfab_Scene" parent="." unique_id=1786228184 instance=ExtResource("1_ble1a")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+
+[node name="CanvasLayer" parent="." unique_id=718376487 instance=ExtResource("3_sm5br")]

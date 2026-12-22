@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://3py41yo5r2kj"]
+
+[ext_resource type="Script" uid="uid://bu3ktyx223ivv" path="res://scripts/Note.cs" id="1_1bnk6"]
+[ext_resource type="PackedScene" uid="uid://dwm6ryffsljb8" path="res://resources/note/Note.glb" id="1_t3yvt"]
+[ext_resource type="PackedScene" uid="uid://cgo8cifvja42i" path="res://scenes/canvas_layer.tscn" id="3_43c4j"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hf7dp"]
+size = Vector3(0.69262695, 2.5625, 1.921875)
+
+[node name="Note" type="StaticBody3D" unique_id=1471610220 node_paths=PackedStringArray("canvasLayer")]
+transform = Transform3D(-1.3113417e-08, -0.3, 0, 0.3, -1.3113417e-08, 0, 0, 0, 0.3, 0, 0, 0)
+script = ExtResource("1_1bnk6")
+canvasLayer = NodePath("CanvasLayer")
+Text = "Беги"
+metadata/_custom_type_script = "uid://bu3ktyx223ivv"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=956037890]
+transform = Transform3D(0.99999976, 7.9580786e-13, 0, -7.9580786e-13, 0.99999976, 0, 0, 0, 0.99999976, 0.19152828, 0.09960924, -0.01269524)
+shape = SubResource("BoxShape3D_hf7dp")
+
+[node name="Sketchfab_Scene" parent="." unique_id=1001726727 instance=ExtResource("1_t3yvt")]
+
+[node name="CanvasLayer" parent="." unique_id=718376487 instance=ExtResource("3_43c4j")]
