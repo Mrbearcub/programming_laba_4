@@ -4,11 +4,11 @@
 [ext_resource type="PackedScene" uid="uid://dcsq5meq6fplu" path="res://resources/apartment_baked/apartment__baked.glb" id="1_ulcgi"]
 [ext_resource type="PackedScene" uid="uid://b58f4c16d4otk" path="res://scenes/Door.tscn" id="3_4msxo"]
 [ext_resource type="PackedScene" uid="uid://3py41yo5r2kj" path="res://scenes/note.tscn" id="4_5fb3c"]
-[ext_resource type="PackedScene" uid="uid://dnm3pqn2sib8j" path="res://scenes/book.tscn" id="5_gjmho"]
+[ext_resource type="PackedScene" uid="uid://cf18a3gd0cidn" path="res://scenes/book.tscn" id="5_gjmho"]
 [ext_resource type="PackedScene" uid="uid://j6rjbh68rupx" path="res://scenes/Furniture.tscn" id="6_t7and"]
 [ext_resource type="PackedScene" uid="uid://ce7hfoccwx15g" path="res://scenes/key.tscn" id="7_ruw3y"]
 [ext_resource type="PackedScene" uid="uid://dp1n5e5styalr" path="res://scenes/ghost.tscn" id="8_7182s"]
-[ext_resource type="PackedScene" uid="uid://548qjr6y4s1p" path="res://scenes/diary.tscn" id="8_tpwpp"]
+[ext_resource type="PackedScene" uid="uid://ddyafu0w6rrxh" path="res://scenes/diary.tscn" id="8_tpwpp"]
 
 [node name="Node3D" type="Node3D" unique_id=743209400]
 
@@ -93,10 +93,11 @@ Text = "И всё, что помнится,Будет жить.Я донесу �
 
 [node name="Book2" parent="Apartment/Books" unique_id=618648385 instance=ExtResource("5_gjmho")]
 transform = Transform3D(-1.3113417e-08, 0, 0.3, 0, 0.3, 0, -0.3, 0, -1.3113417e-08, 16.60315, 0.6983185, 8.495264)
-Text = "И всё, что помнится,Будет жить.Я донесу это сквозь года.И мне не важно,Когда забросит нас и куда.Ты улетаешь, я остаюсь.Сегодня так — ничего, живём.Потом увидим, как всё изменится,Источник: txtsong.ruПоймём (поймём)И мои корни уходят вниз,Я сброшу листья под холода,И мы уже не сплетёмся пальцами никогда.Мои друзья улетят на юг —Они зимуют в краю весны,А мне останутся от всего — лишь сны, сны, сны.И мои корни уходят вниз…Сезоны кадрами, как в кино,Но оскар вряд-ли дадут, прости.Сюжет простой, очень много «но».Пусти (пусти)Я обещаю идти к мечте,Расти до неба, до облаков,А ты — в ответ. Это путь отважныхИ дураков.И мои корни уходят вниз,Я сброшу листья под холода,И мы уже не сплетёмся пальцами никогда.Мои друзья улетят на юг —Они зимуют в краю весны,А мне останутся от всего — лишь сны, сны, сны.И мои корни уходят вниз…И мои корни уходят вниз,Я сброшу листья под холода,И мы уже не сплетёмся пальцами никогда."
+Text = "МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ МЯУ "
 
 [node name="Diary" parent="Apartment/Books" unique_id=2052740830 instance=ExtResource("8_tpwpp")]
 transform = Transform3D(-1.3113417e-08, -0.3, -1.3113417e-08, 0, -1.3113417e-08, 0.3, -0.3, 1.3113417e-08, 5.7320567e-16, 10.725923, 1.6541281, 5.1103964)
+Text = "Кто открыл этот дневник, тот котик"
 
 [node name="Key2" parent="Apartment" unique_id=2026547780 instance=ExtResource("7_ruw3y")]
 transform = Transform3D(1.525, 0, 0, 0, 1.525, 0, 0, 0, 1.525, 2.6136963, 0.56205845, 1.9285604)
