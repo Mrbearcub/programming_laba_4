@@ -89,9 +89,167 @@
 
 ## 5. UML-диаграмма классов
 
-![UML-диаграмма классов проекта](UML.png)
+```mermaid
+classDiagram
+    direction TB
 
-Отдельный файл: [UML.png](UML.png). Сплошная линия с пустым треугольником обозначает наследование, пунктирная с пустым треугольником — реализацию интерфейса, ромб — дочерний компонент, пунктирная стрелка — зависимость. На диаграмме приведены основные поля, свойства, методы и связи пользовательских классов.
+    class IInteractable {
+        <<interface>>
+        +Interact() void
+    }
+    class IDamageable {
+        <<interface>>
+        +ReceiveDamage(float damage) void
+        +Die() void
+    }
+    class IReadable {
+        <<interface>>
+        +OpenUIRead() void
+        +CloseUIRead() void
+    }
+    class ICollectible {
+        <<interface>>
+        +CollectToInventory() void
+    }
+    class ILockable {
+        <<interface>>
+        +bool IsLocked
+        +TryUnlock(string keyId) bool
+    }
+
+    class Player {
+        -HashSet~string~ Keys
+        -int collectedNotes
+        -bool gameEnded
+        +_Input(InputEvent event) void
+        +_PhysicsProcess(double delta) void
+        -TryUnlockObject(ILockable target) bool
+        -RegisterNote() void
+        -WinGame() void
+        -OnPlayerDied() void
+    }
+    class GhostEnemy {
+        -Array~Marker3D~ _patrolPoints
+        -float _alwaysVisibleDuration
+        +float CurrentSpeed
+        +SetAlwaysVisible() void
+        +SetHidden() void
+        +Interact() void
+        +ReceiveDamage(float damage) void
+        +Die() void
+        -AttackFurniture(Node3D furniture) void
+    }
+    class Door {
+        -float Health
+        -bool isLocked
+        -string requiredKeyId
+        +bool IsLocked
+        +Interact() void
+        +TryUnlock(string keyId) bool
+        +ReceiveDamage(float damage) void
+        +Die() void
+    }
+    class Chair {
+        -float Health
+        +bool IsDestroyed
+        +Interact() void
+        +ReceiveDamage(float damage) void
+        +Die() void
+    }
+    class Key {
+        +string KeyId
+        +Interact() void
+        +CollectToInventory() void
+    }
+    class Note {
+        -string Text
+        -bool isOpen
+        +Interact() void
+        +OpenUIRead() void
+        +CloseUIRead() void
+        +CollectToInventory() void
+    }
+    class Book {
+        -string Text
+        -CanvasLayer canvasLayer
+        +Interact() void
+        +OpenUIRead() void
+        +CloseUIRead() void
+    }
+    class Diary {
+        -string _requiredKeyId
+        +bool IsLocked
+        +TryUnlock(string keyId) bool
+        +Interact() void
+    }
+
+    class HealthComponent {
+        +float MaxHealth
+        +float CurrentHealth
+        +bool DestroyParentOnDeath
+        +TakeDamage(float damage) void
+        -Die() void
+        +DiedEventHandler() void
+    }
+    class MoveComponent {
+        #float speed
+        #float StopRadius
+        #Node3D Target
+        +SetTarget(Node3D target) void
+        +ApplySlow(float multiplier, float duration) void
+    }
+    class VisibilityComponent {
+        +Node3D Target
+        +Node3D FurnitureTarget
+        +MoveComponent moveComponent
+        -HasLineOfSight(Node3D body) bool
+    }
+    class DamagingComponent {
+        +float Damage
+        +bool DestroyOnHit
+        +bool ApplyOnEnter
+        +string TargetGroup
+        +ApplyDamage(Node3D target) void
+        #Destroy() void
+    }
+    class NodeExtensions {
+        <<static>>
+        +GetParentOfType~T~(Node node) T$
+    }
+
+    IInteractable <|-- IDamageable
+    IInteractable <|-- IReadable
+    IDamageable <|.. GhostEnemy
+    IDamageable <|.. Chair
+    IDamageable <|.. Door
+    ILockable <|.. Door
+    ILockable <|.. Diary
+    IReadable <|.. Book
+    IReadable <|.. Note
+    Book <|-- Diary
+    IInteractable <|.. Key
+    ICollectible <|.. Key
+    ICollectible <|.. Note
+
+    Player *-- HealthComponent
+    GhostEnemy *-- MoveComponent
+    GhostEnemy *-- VisibilityComponent
+    GhostEnemy ..> HealthComponent : смертельный урон
+    VisibilityComponent ..> Player : обнаружение
+    VisibilityComponent ..> Chair : обнаружение
+    VisibilityComponent --> MoveComponent
+    DamagingComponent ..> HealthComponent : урон
+
+    Player ..> IInteractable
+    Player ..> IDamageable
+    Player ..> IReadable
+    Player ..> ILockable
+    Player ..> Key
+    Player ..> Note
+    Player ..> NodeExtensions
+```
+
+Сплошная линия с пустым треугольником обозначает наследование, пунктирная с пустым треугольником — реализацию интерфейса, закрашенный ромб — композицию (дочерний компонент), пунктирная стрелка — зависимость. На диаграмме приведены основные поля, свойства, методы и связи пользовательских классов. Базовые классы Godot опущены для читаемости.
 
 ## 6. Игровые механики
 
